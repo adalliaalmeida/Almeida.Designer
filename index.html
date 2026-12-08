@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO LOCAL -->
+<title>Estúdio de Design Gráfico em Suzano - SP | Almeida Designer</title>
+<meta name="description" content="Almeida Designer: estúdio de design gráfico em Suzano - SP. Logotipos, identidade visual, social media e materiais impressos. Peça seu orçamento no WhatsApp.">
+<!-- [VALIDAR] troque pelo seu domínio real -->
+<link rel="canonical" href=" /">
+<meta name="theme-color" content="#16131c">
+<meta property="og:title" content="Almeida Designer | Design Gráfico em Suzano - SP">
+<meta property="og:description" content="Identidade visual e design que fazem seu negócio parecer do tamanho que merece.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIÁVEIS DE TEMA [Sugestão - VALIDAR paleta] ===== */
+:root{
+  --bg:#faf8fc; --bg2:#f1ecf7; --text:#1d1824; --muted:#625a70;
+  --brand:#d6246e; --brand2:#f5a623; --card:#fff; --line:#e3dcec;
+  --glass:rgba(250,248,252,.75); --radius:16px; --shadow:0 10px 30px rgba(40,20,60,.08);
+}
+[data-theme="dark"]{
+  --bg:#16131c; --bg2:#1d1925; --text:#f3eff8; --muted:#b0a7c0;
+  --card:#241f2e; --line:#352e42; --glass:rgba(22,19,28,.75); --shadow:0 10px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Open Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+h1,h2,h3,.logo{font-family:'Montserrat',sans-serif;line-height:1.15}
+p{max-width:65ch}                      /* micro-tipografia */
+img{max-width:100%;height:auto;display:block;border-radius:var(--radius);background:var(--bg2)} /* evita CLS com width/height + auto */
+a{color:inherit}
+.container{width:min(1100px,92%);margin-inline:auto}
+.narrow{width:min(720px,92%)}
+.section{padding:5rem 0}.alt{background:var(--bg2)}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.6rem}
+.sub{color:var(--muted);margin-bottom:2rem}
+
+/* ===== HEADER (glassmorphism ao rolar) ===== */
+.header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+.header.scrolled{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;height:70px}
+.logo{font-weight:800;text-decoration:none;font-size:1.2rem;margin-right:auto}
+.logo span{color:var(--brand)}
+.menu{display:flex;gap:1.5rem}
+.menu a{text-decoration:none;font-weight:500;font-size:.95rem}
+.menu a:hover{color:var(--brand)}
+.icon-btn{background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.1rem;color:var(--text)}
+.burger{display:none}
+
+/* ===== HERO ===== */
+.hero{min-height:90vh;display:flex;align-items:center;padding-top:70px;
+  background:radial-gradient(900px 500px at 85% 20%,rgba(214,36,110,.18),transparent 60%),radial-gradient(700px 400px at 10% 90%,rgba(245,166,35,.15),transparent 60%),var(--bg)}
+.hero-in{animation:rise .9s ease both}
+.eyebrow{color:var(--brand);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;max-width:18ch}
+.hero em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);margin:1.2rem 0 2rem}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ===== BOTÕES ===== */
+.btn{display:inline-block;background:linear-gradient(135deg,var(--brand),#a3185a);color:#fff;border:0;padding:.9rem 1.6rem;border-radius:999px;font:600 1rem 'Montserrat',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 28px rgba(214,36,110,.4)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}
+
+/* ===== FAIXA DE AUTORIDADE ===== */
+.trust{background:var(--text);color:var(--bg)}
+.trust-in{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;padding:1.1rem 0;font-weight:500;font-size:.92rem}
+
+/* ===== LAYOUTS / CARDS ===== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.checks{list-style:none;margin-top:1rem}.checks li::before{content:"✓ ";color:var(--brand);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--brand)}
+.card h3{margin-bottom:.5rem}.card b{display:block;margin-top:1rem;color:var(--brand)}
+blockquote cite{display:block;margin-top:.8rem;font-size:.85rem;color:var(--muted);font-style:normal}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+.gallery img{aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.gallery img:hover{transform:scale(1.03)}
+
+/* ===== FAQ (accordion animado) ===== */
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--brand);font-size:1.4rem;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] div{animation:fade .35s ease}
+details p{margin-top:.7rem;color:var(--muted)}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ===== FORMULÁRIO ===== */
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:500;font-size:.92rem}
+input,select,textarea{font:inherit;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+input.err{border-color:#e03131}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--bg2);padding:3rem 0 1rem;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.social{display:flex;gap:1rem;flex-wrap:wrap}.social a{color:var(--brand);text-decoration:none;font-weight:500}
+.copy{text-align:center;color:var(--muted);font-size:.85rem;margin:2rem auto 0}
+
+/* ===== MODAL e COOKIES ===== */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:100}
+.modal[hidden],.cookies[hidden]{display:none}
+.modal-box{background:var(--card);padding:2rem;border-radius:var(--radius);max-width:420px;width:90%;display:grid;gap:1rem;text-align:center;animation:rise .4s ease}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:90;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.cookies p{flex:1 1 220px;font-size:.9rem}
+
+/* ===== BARRA FIXA MOBILE (oculta no desktop) ===== */
+.sticky-bar{display:none}
+@media (max-width:768px){
+  .two{grid-template-columns:1fr}
+  .burger{display:block}
+  .menu{position:absolute;top:70px;left:0;right:0;flex-direction:column;background:var(--bg);padding:1rem 4%;border-bottom:1px solid var(--line);display:none}
+  .menu.open{display:flex}
+  body{padding-bottom:64px}
+  .cookies{bottom:76px}
+  .sticky-bar{position:fixed;inset:auto 0 0;z-index:80;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--line)}
+  .sticky-bar a{text-align:center;padding:1rem;font-weight:700;text-decoration:none;color:#fff;background:#1fa855}
+  .sticky-bar a+a{background:var(--brand)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== BOTÃO FLUTUANTE WHATSAPP ===== */
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:9999;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:pulse 2s infinite;transition:transform .2s}
+.wa-float:hover{transform:scale(1.12) rotate(-6deg)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.banner-open .wa-float{bottom:130px}
+@media (max-width:768px){.wa-float{bottom:84px}.banner-open .wa-float{bottom:200px}}
+/* ===== EXTRAS ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.linkbtn{background:none;border:0;color:var(--brand);cursor:pointer;font:inherit;text-decoration:underline}
+.copy a{color:var(--brand)}
+.pref label{display:flex;gap:.6rem;align-items:flex-start;text-align:left}
+.legal{padding-top:110px}.legal h1{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.5rem}
+.legal h2{font-size:1.3rem;margin:2rem 0 .5rem}.legal ul{margin-left:1.3rem}.legal li,.legal p{margin-bottom:.6rem}
+
+.legal{display:none;position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);padding:100px 0 4rem}.legal:target{display:block}
+
+
+/* ===== SERVIÇOS INTERATIVOS ===== */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.svc{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;cursor:pointer;box-shadow:var(--shadow)}
+.svc:hover{transform:translateY(-6px);border-color:var(--brand2)}
+.svc.on{border-color:var(--brand);background:linear-gradient(160deg,rgba(214,36,110,.12),transparent 60%),var(--card)}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--brand),var(--brand2));transition:transform .3s}
+.svc:hover .ico{transform:rotate(-8deg) scale(1.1)}
+.badge{position:absolute;top:1rem;right:1rem;background:var(--brand2);color:#2b1a00;font-size:.72rem;font-weight:700;padding:.25rem .7rem;border-radius:999px}
+.inc{list-style:none;font-size:.88rem;color:var(--muted)}.inc li::before{content:"✓ ";color:var(--brand);font-weight:700}
+.svc-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding-top:.9rem;border-top:1px dashed var(--line)}
+.price{font:800 1.4rem 'Montserrat',sans-serif;color:var(--brand)}.price small{display:block;font:400 .72rem 'Open Sans',sans-serif;color:var(--muted)}
+.add{border:2px solid var(--brand);background:transparent;color:var(--brand);font:700 .85rem 'Montserrat',sans-serif;padding:.55rem 1rem;border-radius:999px;cursor:pointer;transition:.2s}
+.svc.on .add{background:var(--brand);color:#fff}
+.quote{position:sticky;bottom:14px;z-index:30;margin-top:1.8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:var(--text);color:var(--bg);padding:1rem 1.4rem;border-radius:20px;box-shadow:var(--shadow)}
+.quote strong{display:block;font:800 1.2rem 'Montserrat',sans-serif}.quote small{opacity:.75}
+.qact{display:flex;align-items:center;gap:1rem}.quote .linkbtn{color:var(--bg)}.quote .btn.off{opacity:.55}
+.steps .num{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 1.1rem 'Montserrat',sans-serif;margin-bottom:.7rem}
+/* ===== INTERAÇÕES GERAIS ===== */
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));z-index:60}
+.menu a.active{color:var(--brand);text-decoration:underline;text-underline-offset:6px}
+.gallery img{cursor:zoom-in}
+.lb{background:rgba(0,0,0,.88);z-index:200}.lb img{max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;background:none}
+.lb-x,.lb-n{position:absolute;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.5rem;cursor:pointer}
+.lb-x{top:18px;right:18px}.lb-n{top:50%}.prev{left:14px}.next{right:14px}
+.reveal.in{transition:transform .25s,border-color .25s,opacity .3s,box-shadow .25s}
+@media (max-width:768px){.quote{bottom:76px}}
+</style>
+
+<!-- SCHEMA.ORG LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Almeida Designer",
+  "description": "Estúdio de design gráfico em Suzano - SP",
+  "url": "https://www.almeidadesigner.com.br/",
+  "telephone": "+5511943567977",
+  "address": { "@type": "PostalAddress", "addressLocality": "Suzano", "addressRegion": "SP", "addressCountry": "BR" },
+  "areaServed": "Suzano, SP",
+  "founder": { "@type": "Person", "name": "Adallia Almeida" },
+  "openingHours": "Mo-Fr 09:00-18:00",
+  "priceRange": "R$$"
+}
+</script>
+
+<!-- ======================================================================= -->
+<!-- 🚨 2. GOOGLE ANALYTICS 4 (GA4) -->
+<!-- ID Configurado: [INSIRA SEU GA4 ID AQUI] -->
+<!-- (type="text/plain": só executa após consentimento em "analytics"; ignora se o ID ainda for placeholder) -->
+<!-- ======================================================================= -->
+<script type="text/plain" data-consent="analytics" async src="https://www.googletagmanager.com/gtag/js?id=[INSIRA SEU GA4 ID AQUI]"></script>
+<script type="text/plain" data-consent="analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '[INSIRA SEU GA4 ID AQUI]');
+</script>
+<!-- ======================================================================= -->
+<!-- 🚨 3. GOOGLE ADS CONVERSION TRACKING -->
+<!-- ID Configurado: [INSIRA SEU ADS ID AQUI] -->
+<!-- (type="text/plain": só executa após consentimento em "marketing"; ignora se o ID ainda for placeholder) -->
+<!-- ======================================================================= -->
+<script type="text/plain" data-consent="marketing" async src="https://www.googletagmanager.com/gtag/js?id=[INSIRA SEU ADS ID AQUI]"></script>
+<script type="text/plain" data-consent="marketing">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '[INSIRA SEU ADS ID AQUI]');
+</script>
+<!-- ======================================================================= -->
+<!-- 🚨 4. GOOGLE TAG MANAGER (GTM) - HEAD -->
+<!-- ID Configurado: [INSIRA SEU GTM ID AQUI] -->
+<!-- (type="text/plain": só executa após consentimento em "marketing"; ignora se o ID ainda for placeholder) -->
+<!-- ======================================================================= -->
+<script type="text/plain" data-consent="marketing">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','[INSIRA SEU GTM ID AQUI]');</script>
+<!-- ======================================================================= -->
+<!-- 🚨 5. META PIXEL (FACEBOOK/INSTAGRAM) -->
+<!-- ID Configurado: [INSIRA SEU META PIXEL ID AQUI] -->
+<!-- (type="text/plain": só executa após consentimento em "marketing"; ignora se o ID ainda for placeholder) -->
+<!-- ======================================================================= -->
+<script type="text/plain" data-consent="marketing">
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '[INSIRA SEU META PIXEL ID AQUI]');
+fbq('track', 'PageView');
+</script>
+<!-- noscript do Pixel desativado de propósito (carregaria sem consentimento, LGPD):
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=[INSIRA SEU META PIXEL ID AQUI]&ev=PageView&noscript=1"/></noscript> -->
+</head>
+<body>
+<!-- 🚨 2.1 GOOGLE TAG MANAGER (GTM) - NOSCRIPT (Body). Desativado por padrão (LGPD: carregaria sem consentimento).
+     Para usar, remova este comentário e troque o ID:
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=[INSIRA SEU GTM ID AQUI]" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+
+<div class="prog" id="prog"></div>
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#inicio" class="logo">Almeida<span>.</span>Designer</a>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#galeria">Portfólio</a><a href="#faq">FAQ</a><a href="#contato">Contato</a>
+    </nav>
+    <button id="themeBtn" class="icon-btn" aria-label="Alternar tema escuro">🌓</button>
+    <button id="burger" class="icon-btn burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="container hero-in">
+    <p class="eyebrow">Design gráfico em Suzano - SP</p>
+    <h1>Sua marca com a cara do tamanho que seu negócio <em>merece</em>.</h1>
+    <p class="lead">Logotipo, identidade visual e redes sociais que passam confiança e fazem o cliente escolher você, e não o concorrente mais barato.</p>
+    <a href="#" class="btn wa-link" data-msg="gostaria de um orçamento de design" data-track="cta_hero">Pedir orçamento no WhatsApp</a>
+    <a href="#servicos" class="btn ghost" data-track="cta_servicos">Ver serviços e preços</a>
+  </div>
+</section>
+
+<!-- FAIXA DE AUTORIDADE [Sugestão - VALIDAR os números] -->
+<section class="trust" aria-label="Diferenciais">
+  <div class="container trust-in">
+    <span>📍 Atendemos Suzano e região</span><span>⚡ Primeira prévia em até 3 dias</span><span>💳 Pagamento via PIX</span><span>🔁 Revisões inclusas</span>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section" id="sobre">
+  <div class="container two">
+    <div>
+      <h2>Quem está por trás da marca</h2>
+      <p>Sou a <strong>Adallia Almeida</strong>, designer em Suzano. Cuido de cada projeto de perto: entendo seu negócio antes de abrir o programa de design. <em>[Sugestão - VALIDAR]</em></p>
+      <ul class="checks">
+        <li>Atendimento direto, sem intermediários</li>
+        <li>Identidade pensada para o seu público local</li>
+        <li>Arquivos prontos para impressão e redes sociais</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=800&q=80" width="800" height="600" loading="lazy" decoding="async" alt="Mesa de trabalho de designer gráfico">
+  </div>
+</section>
+
+<!-- SERVIÇOS INTERATIVOS [Sugestão - VALIDAR preços] -->
+<section class="section alt" id="servicos"><div class="container">
+<h2>Monte o seu orçamento</h2>
+<p class="sub">Toque nos serviços que você precisa e envie tudo pronto para o WhatsApp. Valores de referência: o orçamento final depende do seu projeto.</p>
+<div class="svc-grid"><article class="svc" data-name="Logotipo" data-price="350"><div class="ico" aria-hidden="true">🎯</div><h3>Logotipo</h3><p>Marca exclusiva com variações.</p><ul class="inc"><li>2 propostas iniciais</li><li>3 rodadas de revisão</li><li>PNG, PDF e vetor</li></ul><div class="svc-foot"><div class="price"><small>a partir de</small>R$ 350</div><button class="add" type="button" aria-pressed="false">+ Adicionar</button></div></article><article class="svc" data-name="Identidade Visual" data-price="900"><span class="badge">⭐ Mais pedido</span><div class="ico" aria-hidden="true">🎨</div><h3>Identidade Visual</h3><p>Logo, cores, fontes e manual.</p><ul class="inc"><li>Logotipo completo</li><li>Paleta e tipografia</li><li>Manual de marca (PDF)</li><li>Papelaria básica</li></ul><div class="svc-foot"><div class="price"><small>a partir de</small>R$ 900</div><button class="add" type="button" aria-pressed="false">+ Adicionar</button></div></article><article class="svc" data-name="Social Media (pack)" data-price="250"><div class="ico" aria-hidden="true">📱</div><h3>Social Media (pack)</h3><p>12 artes para feed e stories.</p><ul class="inc"><li>12 artes editáveis</li><li>Alinhadas à sua marca</li><li>Feed, stories e capas</li></ul><div class="svc-foot"><div class="price"><small>a partir de</small>R$ 250</div><button class="add" type="button" aria-pressed="false">+ Adicionar</button></div></article><article class="svc" data-name="Cartão de Visita" data-price="80"><div class="ico" aria-hidden="true">💳</div><h3>Cartão de Visita</h3><p>Arte frente e verso pronta p/ gráfica.</p><ul class="inc"><li>Frente e verso</li><li>PDF pronto p/ gráfica</li><li>2 revisões</li></ul><div class="svc-foot"><div class="price"><small>a partir de</small>R$ 80</div><button class="add" type="button" aria-pressed="false">+ Adicionar</button></div></article><article class="svc" data-name="Panfleto / Flyer" data-price="120"><div class="ico" aria-hidden="true">📄</div><h3>Panfleto / Flyer</h3><p>Arte para impressão ou digital.</p><ul class="inc"><li>Frente e verso</li><li>Versão impressa + digital</li><li>2 revisões</li></ul><div class="svc-foot"><div class="price"><small>a partir de</small>R$ 120</div><button class="add" type="button" aria-pressed="false">+ Adicionar</button></div></article><article class="svc" data-name="Banner e Fachada" data-price="180"><div class="ico" aria-hidden="true">🪧</div><h3>Banner e Fachada</h3><p>Layout para lona, adesivo e placas.</p><ul class="inc"><li>Layout em escala</li><li>Lona, adesivo ou placa</li><li>Arquivo p/ gráfica</li></ul><div class="svc-foot"><div class="price"><small>a partir de</small>R$ 180</div><button class="add" type="button" aria-pressed="false">+ Adicionar</button></div></article></div>
+<div class="quote" id="quote" aria-live="polite"><div><strong id="qCount">Monte seu orçamento</strong><small id="qHint">Toque em "Adicionar" nos serviços acima</small></div>
+<div class="qact"><button class="linkbtn" id="qClear" type="button">Limpar</button><a id="qSend" class="btn off" href="#" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a></div></div>
+</div></section>
+<!-- COMO FUNCIONA -->
+<section class="section" id="como-funciona"><div class="container"><h2>Como funciona</h2><div class="grid three steps"><div class="card"><div class="num">1</div><h3>Conversa rápida</h3><p>Você conta sobre o seu negócio pelo WhatsApp.</p></div><div class="card"><div class="num">2</div><h3>Proposta e prévia</h3><p>Orçamento claro e primeira prévia em até 3 dias.</p></div><div class="card"><div class="num">3</div><h3>Ajustes e entrega</h3><p>Revisões combinadas e arquivos prontos para usar.</p></div></div></div></section>
+<!-- GALERIA [Sugestão - VALIDAR: troque pelos seus trabalhos reais] -->
+<section class="section" id="galeria">
+  <div class="container">
+    <h2>Portfólio</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1561070791-2526d30994b8?w=600&q=80" width="600" height="450" loading="lazy" decoding="async" alt="Criação de logotipo">
+      <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80" width="600" height="450" loading="lazy" decoding="async" alt="Identidade visual de marca">
+      <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&q=80" width="600" height="450" loading="lazy" decoding="async" alt="Cartões de visita">
+      <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" width="600" height="450" loading="lazy" decoding="async" alt="Posts para redes sociais">
+      <img src="https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=600&q=80" width="600" height="450" loading="lazy" decoding="async" alt="Embalagens e rótulos">
+      <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=600&q=80" width="600" height="450" loading="lazy" decoding="async" alt="Materiais impressos">
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS [FICTÍCIOS - substitua por reais] -->
+<section class="section alt">
+  <div class="container">
+    <h2>O que dizem os clientes</h2>
+    <div class="grid three">
+      <blockquote class="card">“Minha loja ganhou outra cara e as vendas pelo Instagram subiram.”<cite>— Cliente 1 [VALIDAR]</cite></blockquote>
+      <blockquote class="card">“Entrega rápida e atendimento muito atencioso.”<cite>— Cliente 2 [VALIDAR]</cite></blockquote>
+      <blockquote class="card">“Finalmente uma marca que me representa.”<cite>— Cliente 3 [VALIDAR]</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ [Sugestão - VALIDAR] -->
+<section class="section" id="faq">
+  <div class="container narrow">
+    <h2>Perguntas frequentes</h2>
+    <details name="faq"><summary>Quanto tempo leva um logotipo?</summary><div><p>Em média 5 a 10 dias úteis, com a primeira prévia em até 3 dias.</p></div></details>
+    <details name="faq"><summary>Quantas revisões estão inclusas?</summary><div><p>Até 3 rodadas de ajustes em cada projeto.</p></div></details>
+    <details name="faq"><summary>Como funciona o pagamento?</summary><div><p>PIX, com 50% na aprovação do orçamento e 50% na entrega dos arquivos.</p></div></details>
+    <details name="faq"><summary>Recebo os arquivos editáveis?</summary><div><p>Você recebe PNG, PDF e os arquivos prontos para gráfica e redes sociais.</p></div></details>
+    <details name="faq"><summary>Atende fora de Suzano?</summary><div><p>Sim. O atendimento é presencial em Suzano e online para todo o Brasil.</p></div></details>
+  </div>
+</section>
+
+<!-- INFORMAÇÕES ÚTEIS -->
+<section class="section alt">
+  <div class="container grid three">
+    <div class="card"><h3>🕘 Horário</h3><p>Seg a Sex: 9h às 18h<br>Sáb: com hora marcada</p></div>
+    <div class="card"><h3>📍 Local</h3><p>Suzano - SP<br>Atendimento presencial com agendamento</p></div>
+    <div class="card"><h3>💳 Pagamento</h3><p>PIX (preferencial)<br>Parcelamento sob consulta</p></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato">
+  <div class="container narrow">
+    <h2>Vamos conversar?</h2>
+    <p class="sub">Preencha e enviaremos direto para o WhatsApp ou e-mail.</p>
+    <form id="form" novalidate>
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>WhatsApp<input name="tel" type="tel" required autocomplete="tel"></label>
+      <label>Serviço
+        <select name="servico"><option>Logotipo</option><option>Identidade Visual</option><option>Social Media</option><option>Material impresso</option><option>Outro</option></select>
+      </label>
+      <label>Mensagem<textarea name="msg" rows="4"></textarea></label>
+      <div class="row">
+        <button class="btn" type="submit" data-via="wa">Enviar por WhatsApp</button>
+        <button class="btn ghost" type="submit" data-via="mail">Enviar por e-mail</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container foot">
+    <div>
+      <strong>Almeida Designer</strong>
+      <p>Adallia Almeida · CPF 610.312.763-88</p>
+      <p>Suzano - SP · (11) 94356-7977</p>
+      <!-- [VALIDAR] troque pelo seu e-mail real -->
+      <p><a href="mailto:contato@seudominio.com.br">contato@seudominio.com.br</a></p>
+    </div>
+    <div class="social">
+      <!-- Preencha os links; mantenha rel seguro -->
+      <a href="https://instagram.com/SEU_USUARIO" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+      <a href="https://facebook.com/SEU_USUARIO" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+      <a href="https://linkedin.com/in/SEU_USUARIO" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+      <a href="https://tiktok.com/@SEU_USUARIO" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+    </div>
+  </div>
+  <p class="copy"><a href="#politica-privacidade">Política de Privacidade</a> · <a href="#codigo-etica">Código de Ética</a> · <button class="linkbtn" id="ckOpen" type="button">Preferências de cookies</button><br>© <span id="year"></span> Almeida Designer. Todos os direitos reservados.</p>
+</footer>
+
+<!-- BARRA FIXA MOBILE -->
+<div class="sticky-bar">
+  <a href="#" class="wa-link" data-msg="gostaria de um orçamento" data-track="sticky_whatsapp">WhatsApp</a>
+  <a href="tel:+5511943567977" data-track="sticky_call">Ligar</a>
+</div>
+
+<!-- MODAL DE SUCESSO -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal-box">
+    <h3 id="mTitle">✅ Mensagem preparada!</h3>
+    <p>Clique abaixo para concluir o envio. Se nada abrir, use o botão do WhatsApp no site.</p>
+    <a id="mLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">Concluir envio</a>
+    <button class="btn ghost" id="mClose" type="button">Fechar</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX DA GALERIA -->
+<div class="modal lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button class="lb-x" aria-label="Fechar">✕</button><button class="lb-n prev" aria-label="Anterior">‹</button><img id="lbImg" src="" width="1200" height="900" alt=""><button class="lb-n next" aria-label="Próxima">›</button></div>
+<!-- BANNER LGPD -->
+<div class="cookies" id="cookies" hidden role="region" aria-label="Cookies">
+  <p>Usamos cookies essenciais e, com seu consentimento, de análise e marketing. Veja a <a href="#politica-privacidade">Política de Privacidade</a>.</p>
+  <button class="btn" id="ckYes" type="button">Aceitar</button>
+  <button class="btn ghost" id="ckNo" type="button">Rejeitar</button>
+  <button class="btn ghost" id="ckCustom" type="button">Personalizar</button>
+</div>
+<div class="modal" id="prefs" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <div class="modal-box pref">
+    <h3 id="pTitle">Preferências de cookies</h3>
+    <label><input type="checkbox" checked disabled> Essenciais (tema, consentimento, rascunho): sempre ativos</label>
+    <label><input type="checkbox" id="pAn"> Análise (Google Analytics)</label>
+    <label><input type="checkbox" id="pMk"> Marketing (Google Ads, GTM, Meta Pixel)</label>
+    <button class="btn" id="pSave" type="button">Salvar preferências</button>
+  </div>
+</div>
+<!-- 🚨 BOTÃO FLUTUANTE DE WHATSAPP -->
+<a href="#" class="wa-float wa-link" data-msg="gostaria de um orçamento de design" data-track="whatsapp_float" aria-label="Falar no WhatsApp" title="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3z"/><path fill="#25d366" d="M12 9.500c-.6 0-1.300.6-1.300 1.700 0 3.900 4.800 8.600 9 8.600 1.100 0 1.700-.7 1.700-1.400l-2.200-1.300-1.300 1.100c-1.600-.5-3.200-2.100-3.700-3.700l1.100-1.300L12 9.500z"/></svg>
+</a>
+<!-- PÁGINA: politica-privacidade (abre ao acessar #politica-privacidade) -->
+<section class="legal" id="politica-privacidade" aria-label="politica-privacidade"><div class="container narrow"><h1>Política de Privacidade</h1><p class="sub">Última atualização: 04/12/2026. <em>[Modelo - VALIDAR com um advogado antes de publicar]</em></p>
+
+<h2>1. Controladora dos dados</h2><p>Adallia Almeida (Almeida Designer), CPF 610.312.763-88, Suzano - SP. Contato e Encarregada (DPO): <a href="mailto:contato@seudominio.com.br">contato@seudominio.com.br</a> ou WhatsApp (11) 94356-7977.</p>
+<h2>2. Dados que coletamos</h2><ul><li><b>Formulário e WhatsApp:</b> nome, telefone, e-mail (se informado), serviço desejado e mensagem.</li><li><b>Projetos:</b> briefings, logotipos, textos, imagens e arquivos enviados por clientes.</li><li><b>Navegação (somente com consentimento):</b> IP, dispositivo, páginas visitadas e origem da visita (UTM).</li><li><b>Dados de pagamento (PIX):</b> nome e dados da transação, para recibo e controle fiscal.</li></ul>
+<h2>3. Finalidades e bases legais (LGPD, art. 7º)</h2><ul><li>Responder contatos e elaborar orçamentos: procedimentos preliminares a contrato (V).</li><li>Executar os serviços contratados: execução de contrato (V).</li><li>Cumprir obrigações fiscais e contábeis: obrigação legal (II).</li><li>Medir audiência e anunciar: consentimento (I), revogável a qualquer momento.</li><li>Melhorar o atendimento e prevenir fraudes: legítimo interesse (IX).</li></ul>
+<h2>4. Cookies e armazenamento local</h2><p><b>Essenciais:</b> tema, consentimento, origem UTM e rascunho do formulário, guardados apenas no seu navegador. <b>Análise:</b> Google Analytics. <b>Marketing:</b> Google Ads, Google Tag Manager e Meta Pixel. Os dois últimos só são carregados se você aceitar. Altere sua escolha em "Preferências de cookies", no rodapé.</p>
+<h2>5. Compartilhamento</h2><p>Não vendemos dados. Podemos compartilhá-los com provedores necessários à operação: hospedagem do site, Google, Meta (inclui WhatsApp), gráficas indicadas por você e serviços de contabilidade. Alguns têm servidores no exterior, com transferência internacional amparada no art. 33 da LGPD.</p>
+<h2>6. Retenção</h2><p>Contatos sem contratação: até 12 meses. Clientes: durante o contrato e por 5 anos após, por obrigação fiscal. Arquivos de projeto: conforme combinado em contrato. Depois disso, os dados são excluídos ou anonimizados.</p>
+<h2>7. Seus direitos (art. 18)</h2><p>Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, portabilidade, exclusão, informação sobre compartilhamento e revogação de consentimento. Escreva para <a href="mailto:contato@seudominio.com.br">contato@seudominio.com.br</a>; respondemos em até 15 dias. Também é possível reclamar à ANPD (gov.br/anpd).</p>
+<h2>8. Segurança e crianças</h2><p>Adotamos medidas técnicas e organizacionais razoáveis para proteger os dados. O site não se destina a menores de 18 anos.</p>
+<h2>9. Alterações</h2><p>Esta política pode ser atualizada; a data no topo indica a versão vigente.</p>
+<p><a class="btn ghost" href="#inicio">← Voltar ao site</a></p></div></section>
+<!-- PÁGINA: codigo-etica (abre ao acessar #codigo-etica) -->
+<section class="legal" id="codigo-etica" aria-label="codigo-etica"><div class="container narrow"><h1>Código de Ética</h1><p class="sub">Última atualização: 04/12/2026. <em>[Modelo - VALIDAR com um advogado antes de publicar]</em></p>
+
+<h2>Missão</h2><p>Dar a negócios de Suzano e região uma identidade visual profissional, honesta e acessível. <em>[Sugestão - VALIDAR]</em></p>
+<h2>Visão</h2><p>Ser o estúdio de design de referência para pequenos empreendedores da região, reconhecido pela confiança e pela qualidade. <em>[Sugestão - VALIDAR]</em></p>
+<h2>Valores</h2><ul><li>Transparência em prazos, preços e escopo</li><li>Originalidade e respeito à criação alheia</li><li>Cuidado e proximidade com cada cliente</li><li>Responsabilidade com dados e confidencialidade</li><li>Melhoria contínua</li></ul>
+<h2>Princípios éticos do ofício</h2><ul><li><b>Sem plágio:</b> não copiamos marcas ou obras de terceiros.</li><li><b>Licenças:</b> usamos apenas fontes, imagens e elementos com licença adequada ao uso comercial.</li><li><b>Direitos autorais:</b> a cessão de direitos é definida em contrato e entregue após o pagamento.</li><li><b>Confidencialidade:</b> briefings e arquivos de clientes não são divulgados.</li><li><b>Portfólio:</b> só exibimos trabalhos com autorização do cliente.</li><li><b>Comunicação responsável:</b> não criamos peças enganosas, discriminatórias ou que violem a lei.</li></ul>
+<h2>Compromisso com clientes</h2><p>Orçamento claro antes de começar, prazos cumpridos ou renegociados com antecedência, revisões combinadas e atendimento respeitoso.</p>
+<h2>Compromisso com fornecedores e parceiros</h2><p>Pagamento no prazo combinado, crédito justo a colaboradores e freelancers, e escolha de gráficas e bancos de imagens idôneos.</p>
+<h2>Canal de denúncias e sugestões</h2><p>Para relatar violações, reclamar ou sugerir melhorias, escreva para <a href="mailto:contato@seudominio.com.br">contato@seudominio.com.br</a> ou WhatsApp (11) 94356-7977. Pode ser feito de forma anônima, se preferir. Respondemos em até 5 dias úteis e não admitimos retaliação a quem denuncia de boa-fé.</p>
+<p><a class="btn ghost" href="#inicio">← Voltar ao site</a></p></div></section>
+<script>
+'use strict';
+/* ===== CONFIG (troque pelos seus dados) ===== */
+const CONFIG = { whatsapp: '5511943567977', email: 'contato@seudominio.com.br' /* [VALIDAR] */ };
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+/* LocalStorage seguro: só tema, consentimento, UTM e rascunho (nada sensível) */
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+
+/* ===== TEMA ESCURO ===== */
+const applyTheme = t => document.documentElement.setAttribute('data-theme', t);
+applyTheme(store.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next); store.set('theme', next); trackEvent('toggle_theme', { theme: next });
+});
+
+/* ===== HEADER, MENU, ANO ===== */
+const header = $('#header');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 20 || /^#(politica|codigo)/.test(location.hash));
+addEventListener('scroll', onScroll, { passive: true }); addEventListener('hashchange', onScroll);
+const prog = $('#prog'); addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.width = (m > 0 ? scrollY / m * 100 : 0) + '%'; }, { passive: true }); onScroll();
+$('#burger').addEventListener('click', e => e.currentTarget.setAttribute('aria-expanded', $('#menu').classList.toggle('open')));
+$$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').classList.remove('open')));
+$('#year').textContent = new Date().getFullYear();
+
+/* ===== CONSENTIMENTO LGPD: scripts type="text/plain" só rodam após aceite ===== */
+const getC = () => { try { return JSON.parse(store.get('consent')); } catch { return null; } };
+function enable(cat) {
+  $$(`script[type="text/plain"][data-consent="${cat}"]`).forEach(old => {
+    if ((old.src + old.text).includes('INSIRA')) return;   // ID ainda é placeholder: não carrega
+    const s = document.createElement('script');
+    s.text = old.text; old.replaceWith(s);
+  });
+}
+const bar = $('#cookies'), prefs = $('#prefs');
+function setC(c) {
+  const prev = getC();
+  store.set('consent', JSON.stringify(c));
+  bar.hidden = true; prefs.hidden = true; document.body.classList.remove('banner-open');
+  if (prev && ((prev.analytics && !c.analytics) || (prev.marketing && !c.marketing))) return location.reload(); // revogação
+  ['analytics', 'marketing'].forEach(k => c[k] && enable(k));
+}
+const cur = getC();
+if (cur) ['analytics', 'marketing'].forEach(k => cur[k] && enable(k));
+else { bar.hidden = false; document.body.classList.add('banner-open'); }
+$('#ckYes').onclick = () => setC({ analytics: true, marketing: true });
+$('#ckNo').onclick = () => setC({ analytics: false, marketing: false });
+const openPrefs = () => { const c = getC() || {}; $('#pAn').checked = !!c.analytics; $('#pMk').checked = !!c.marketing; prefs.hidden = false; };
+$('#ckCustom').onclick = openPrefs; $('#ckOpen').onclick = openPrefs;
+$('#pSave').onclick = () => setC({ analytics: $('#pAn').checked, marketing: $('#pMk').checked });
+
+/* trackEvent: só envia se houver consentimento da categoria */
+function trackEvent(name, p = {}) {
+  const c = getC(); if (!c) return;
+  if (c.analytics && typeof window.gtag === 'function') gtag('event', name, p);
+  if (c.marketing && typeof window.fbq === 'function') fbq('trackCustom', name, p);
+  console.info('[trackEvent]', name, p, c);
+}
+
+/* ===== UTM -> WHATSAPP ===== */
+const q = new URLSearchParams(location.search);
+['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => q.get(k) && store.set(k, q.get(k).slice(0, 60)));
+const SRC = { instagram: 'o Instagram', facebook: 'o Facebook', google: 'o Google', tiktok: 'o TikTok', whatsapp: 'o WhatsApp' };
+const origin = () => { const s = (store.get('utm_source') || '').toLowerCase(); return s ? `Olá, vim pel${SRC[s] || 'a origem ' + s}` : 'Olá'; };
+const waUrl = t => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+$$('.wa-link').forEach(a => {
+  a.href = waUrl(`${origin()} e ${a.dataset.msg || 'gostaria de mais informações'}.`);
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.addEventListener('click', () => trackEvent('whatsapp_click', { origem: a.dataset.track || 'link', utm_source: store.get('utm_source') || '' }));
+});
+$$('[data-track]:not(.wa-link)').forEach(el => el.addEventListener('click', () => trackEvent(el.dataset.track)));
+
+/* ===== INTERSECTION OBSERVER (animação de entrada) ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.card,.svc,.gallery img,.section h2,details').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+/* ===== SERVIÇOS: monte seu orçamento ===== */
+const sel = new Map(), money = n => 'R$ ' + n.toLocaleString('pt-BR');
+function renderQuote() {
+  const it = [...sel.values()], total = it.reduce((s, i) => s + i.price, 0), names = it.map(i => i.name).join(', ');
+  $('#qCount').textContent = it.length ? `${it.length} serviço${it.length > 1 ? 's' : ''} · a partir de ${money(total)}` : 'Monte seu orçamento';
+  $('#qHint').textContent = it.length ? names : 'Toque em "Adicionar" nos serviços acima';
+  $('#qSend').href = waUrl(`${origin()} e gostaria de um orçamento${it.length ? ' para: ' + names + ` (referência a partir de ${money(total)})` : ''}.`);
+  $('#qSend').classList.toggle('off', !it.length);
+}
+$$('.svc').forEach(c => c.addEventListener('click', () => {
+  const on = c.classList.toggle('on'), b = $('.add', c);
+  b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Adicionado' : '+ Adicionar';
+  on ? sel.set(c.dataset.name, { name: c.dataset.name, price: +c.dataset.price }) : sel.delete(c.dataset.name);
+  renderQuote(); trackEvent(on ? 'add_service' : 'remove_service', { servico: c.dataset.name });
+}));
+$('#qClear').onclick = () => $$('.svc.on').forEach(c => c.click());
+$('#qSend').addEventListener('click', () => trackEvent('whatsapp_click', { origem: 'orcamento', itens: sel.size }));
+renderQuote();
+
+/* ===== MENU ATIVO (scrollspy) ===== */
+const links = $$('#menu a[href^="#"]');
+const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id))), { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => { const s = $(a.getAttribute('href')); s && spy.observe(s); });
+
+/* ===== LIGHTBOX DA GALERIA ===== */
+const imgs = $$('.gallery img'), lb = $('#lb'); let li = 0;
+const showLb = i => { li = (i + imgs.length) % imgs.length; $('#lbImg').src = imgs[li].src.replace('w=600', 'w=1200'); $('#lbImg').alt = imgs[li].alt; lb.hidden = false; };
+imgs.forEach((im, i) => { im.tabIndex = 0; im.addEventListener('click', () => showLb(i)); im.addEventListener('keydown', e => e.key === 'Enter' && showLb(i)); });
+$('.prev', lb).onclick = e => { e.stopPropagation(); showLb(li - 1); };
+$('.next', lb).onclick = e => { e.stopPropagation(); showLb(li + 1); };
+lb.addEventListener('click', e => { if (e.target !== $('#lbImg')) lb.hidden = true; });
+addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'ArrowLeft') showLb(li - 1); if (e.key === 'ArrowRight') showLb(li + 1); });
+
+/* ===== FORMULÁRIO (sem backend) ===== */
+const form = $('#form');
+if (form) {
+  const keys = ['nome', 'tel', 'servico', 'msg'];
+  try { Object.entries(JSON.parse(store.get('draft') || '{}')).forEach(([k, v]) => form[k] && (form[k].value = v)); } catch {}
+  form.addEventListener('input', () => store.set('draft', JSON.stringify(Object.fromEntries(keys.map(k => [k, form[k].value])))));
+  form.tel.addEventListener('input', e => { const v = e.target.value.replace(/\D/g, '').slice(0, 11), k = v.length > 10 ? 7 : 6;
+    e.target.value = v.length > 6 ? `(${v.slice(0, 2)}) ${v.slice(2, k)}-${v.slice(k)}` : v.length > 2 ? `(${v.slice(0, 2)}) ${v.slice(2)}` : v; });
+  let via = 'wa';
+  $$('button[type=submit]', form).forEach(b => b.addEventListener('click', () => via = b.dataset.via));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)); let ok = true;
+    ['nome', 'tel'].forEach(k => { const bad = !d[k].trim(); form[k].classList.toggle('err', bad); if (bad) ok = false; });
+    if (!ok) return;
+    const body = `${origin()}! Meu nome é ${d.nome}.\nServiço: ${d.servico}\nWhatsApp: ${d.tel}\nMensagem: ${d.msg || '-'}${sel.size ? '\nOrçamento: ' + [...sel.keys()].join(', ') : ''}`;
+    $('#mLink').href = via === 'wa' ? waUrl(body) : `mailto:${CONFIG.email}?subject=${encodeURIComponent('Orçamento - ' + d.servico)}&body=${encodeURIComponent(body)}`;
+    $('#modal').hidden = false; $('#mLink').focus();
+    trackEvent('generate_lead', { via, servico: d.servico });
+    store.del('draft'); form.reset();
+  });
+  $('#mClose').onclick = () => $('#modal').hidden = true;
+  $('#mLink').addEventListener('click', () => setTimeout(() => $('#modal').hidden = true, 300));
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal').forEach(m => m.hidden = true); });
+
+</script>
+</body>
+</html>
